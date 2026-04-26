@@ -1,0 +1,81 @@
+<header class="hero">
+    <img src="image.png" alt="Tushar" class="profile-img">
+    <h1>Hello, I'm Tushar 👋</h1>
+    <p class="tagline">
+        Full Stack Developer (React | Angular | Node.js | MongoDB)
+    </p>
+</header>
+
+<hr>
+
+<section class="about">
+    <h2>About Me</h2>
+    <p>
+        I am a passionate full stack developer with experience in building modern web applications.
+        I specialize in React, Angular, Express, and MongoDB.
+    </p>
+</section>
+
+<hr>
+
+<section class="projects">
+    <h2>Projects</h2>
+
+    <div class="projects-container">
+
+        <div class="project-card" *ngFor="let project of projects">
+            <img [src]='project.image' alt="">
+            <div class="project-content">
+                <h3>{{ project.name }}</h3>
+                <p>{{ project.desc }}</p>
+                <button (click)="openProject(project)">View Project</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<hr>
+
+<section class="skills">
+    <h2>Skills</h2>
+
+    <div class="skills-grid">
+        <div class="skill" *ngFor="let skill of skills">
+            <i [class]="skill.icon"></i>
+            <span>{{ skill.name }}</span>
+        </div>
+    </div>
+</section>
+
+<hr>
+
+<section class="contact">
+    <h2>Contact</h2>
+
+    <p>
+        <i class="fa-solid fa-envelope"></i>
+        <a href="mailto:mauryatushar281@email.com">mauryatushar281&#64;email.com</a>
+    </p>
+
+    <p>
+        <i class="fa-brands fa-github"></i>
+        <a href="https://github.com/mauryatushar281-lab" target="_blank">
+            mauryatushar281-lab
+        </a>
+    </p>
+
+    <p>
+        <i class="fa-solid fa-phone"></i>
+        +91 7084287787
+    </p>
+</section>
+
+
+<div class="modal" *ngIf="selectedProject">
+    <div class="modal-content">
+        <h2>{{ selectedProject.name }}</h2>
+        <p>{{ selectedProject.desc }}</p>
+        <button (click)="closeModal()">Close</button>
+    </div>
+</div>

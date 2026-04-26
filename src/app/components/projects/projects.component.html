@@ -1,0 +1,10 @@
+<section>
+    <h2>Projects</h2>
+
+    @for (project of projects; track project) {
+    <div>
+        <h3>{{ project.name }}</h3>
+        <p>{{ project.desc }}</p>
+    </div>
+    }
+</section>
